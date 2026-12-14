@@ -1,0 +1,69 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.priv
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# RAG / index caches (пересобираются скриптами; готовый индекс можно закоммитить отдельно)
+*.pkl
+!terms_map.pkl
+chunks_cache.pkl
+embeddings_cache.pkl
+# раскомментируйте, если индекс не коммитите:
+# *.faiss
+# index.faiss
+# index.pkl
+
+# Ollama / local models
+.ollama/
+*.gguf
+
+# Logs and temp
+*.log
+logs/
+tmp/
+temp/
+*.bak
+*.tmp
+*.drawio.bkp
+
+# Node (на всякий случай)
+node_modules/
+.cache/
+
+.obsidian
