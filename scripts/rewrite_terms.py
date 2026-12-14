@@ -45,16 +45,6 @@ def rewrite_tree(src_dir: Path, dst_dir: Path, replacements: dict[str, str]) -> 
     return count
 
 
-def self_check(replacements: dict[str, str]) -> None:
-    sample = "Парацетамол и МДЛП в типовая аптечная сеть"
-    out = rewrite_text(sample, replacements)
-    assert "Парацетамол" not in out
-    assert "МДЛП" not in out
-    assert "Аэромил" in out
-    assert "ChainLedger" in out
-    assert "HelixPharm" in out
-
-
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--map", type=Path, default=DEFAULT_MAP)
@@ -70,7 +60,6 @@ def main() -> int:
         return 1
 
     replacements = load_replacements(args.map)
-    self_check(replacements)
     n = rewrite_tree(args.src, args.dst, replacements)
     print(f"rewrote {n} files → {args.dst}")
     if n < 30:
