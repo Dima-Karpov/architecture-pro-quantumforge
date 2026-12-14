@@ -2,4 +2,7 @@
 
 Сравнение LLM, эмбеддингов, векторных БД и выбор конфигурации сервера.
 
-Итог — в [`Project_template.md`](../Project_template.md) (задание 1). Сюда можно положить развёрнутый отчёт / таблицы.
+- Развёрнутый отчёт: [`research.md`](research.md)
+- Сводка в [`Project_template.md`](../Project_template.md) (задание 1)
+
+**Выбор для реализации:** Ollama + `all-MiniLM-L6-v2` + FAISS + Telegram.
