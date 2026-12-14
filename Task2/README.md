@@ -24,6 +24,6 @@ LLM уже «знает» парацетамол, МДЛП и типичные �
 1. Черновики с «узнаваемыми» терминами: [`Task2/source/`](source/) (один файл — одна сущность, ≥30).
 2. Словарь замен: [`terms_map.json`](../terms_map.json).
 3. Подмена: `python scripts/rewrite_terms.py` → [`knowledge_base/`](../knowledge_base/).
-4. Проверка: в `knowledge_base/` не должно остаться исходных ключей карты (скрипт делает assert на sample).
+4. Проверка: в `knowledge_base/` не должно остаться исходных ключей из `terms_map` (grep / глазами).
 
 Сводка для сдачи: [`Project_template.md`](../Project_template.md) (задание 2).
