@@ -97,23 +97,34 @@ Ollama **не требуется** заданием Практикума (доп
 
 ### 3.1 Выбор эмбеддинг-модели
 
-TODO: модель, размерность, почему подходит под язык базы и запросов.
+**Модель:** `sentence-transformers/all-MiniLM-L6-v2`  
+**Ссылка:** https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2  
+**Размерность:** 384. Локально на CPU, без API; стыкуется с LangChain/FAISS. Для FAQ/SOP учебного корпуса достаточно; EN-biased, но имена HelixPharm и короткие RU-фрагменты находятся (см. smoke в Task3).
 
 ### 3.2 Преобразование текста в чанки
 
-TODO: сплиттер, `CHUNK_SIZE` / `CHUNK_OVERLAP`, число документов и чанков.
+**Сплиттер:** `RecursiveCharacterTextSplitter` (`langchain-text-splitters`) — вызывается в `scripts/build_index.py`.  
+**Параметры:** `CHUNK_SIZE=1000`, `CHUNK_OVERLAP=150` (env / `.env.example`).  
+**Корпус:** 48 `.md` из `knowledge_base/` (без README).  
+**Чанков:** 48 — учебные файлы короче 1000 символов, поэтому сплит не режет дальше (1 файл ≈ 1 чанк). При меньшем `CHUNK_SIZE` или длинных SOP чанков станет больше.  
+**Метаданные:** `source`, `title`, `chunk_id` (`{stem}_{i:04d}`).
 
 ### 3.3 Генерация эмбеддингов
 
-TODO: время, размерность, где лежит кэш / артефакт.
+Только embeddings (без LLM). Время прогона сборки: **~62.4 с** (включая первую загрузку весов). Артефакт: `index/faiss/` (`index.faiss` + `index.pkl`). Код: [`scripts/build_index.py`](scripts/build_index.py), обёртка [`rag/vector_store.py`](rag/vector_store.py).
 
 ### 3.4 Создание индекса в векторной БД
 
-TODO: тип индекса FAISS, как сохраняете, как проверяете retrieval.
+**Store:** FAISS (LangChain `FAISS.from_documents` / `save_local`) — IndexFlatL2.  
+**Путь:** `index/faiss/`. Загрузка: `load_vector_store(kind="faiss")`; `VECTOR_STORE=qdrant|pgvector` — stub.  
+**Проверка:** `python scripts/build_index.py --smoke` → 3 запроса с scores.
 
 ### 3.5 Результаты
 
-TODO: пример запроса → топ чанков / scores; ссылки на скрипты и артефакты в `Task3/`.
+Примеры запросов и топ чанков: [`Task3/query_examples.md`](Task3/query_examples.md).  
+Краткое описание: [`Task3/README.md`](Task3/README.md).  
+
+Smoke: Аэромил, «покупают вместе с Аэромил», часы/доставка. Запрос «возврат Rx» на MiniLM может уводить в соседний Rx-контекст — индекс валиден; в Task4 — порог «не знаю», rephrase, `TOP_K` / при необходимости multilingual embeddings.
 
 ---
 

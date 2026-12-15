@@ -49,6 +49,11 @@ embeddings_cache.pkl
 # index.faiss
 # index.pkl
 
+# Готовый FAISS-индекс сдачи можно хранить в репо
+!index/
+!index/faiss/
+!index/faiss/**
+
 # Ollama / local models
 .ollama/
 *.gguf
