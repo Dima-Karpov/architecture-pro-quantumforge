@@ -117,7 +117,7 @@ Ollama **не требуется** заданием Практикума (доп
 
 **Store:** FAISS (LangChain `FAISS.from_documents` / `save_local`) — IndexFlatL2.  
 **Путь:** `index/faiss/`. Загрузка: `load_vector_store(kind="faiss")`; `VECTOR_STORE=qdrant|pgvector` — stub.  
-**Проверка:** `python scripts/build_index.py --smoke` → 3 запроса с scores.
+**Проверка:** `python scripts/build_index.py --smoke` → 4 запроса с scores.
 
 ### 3.5 Результаты
 
