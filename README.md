@@ -19,7 +19,7 @@
 | `Task3` | чанкинг, эмбеддинги, FAISS-индекс |
 | `Task4` | RAG-пайплайн + few-shot + CoT + интерфейс (Telegram / CLI) |
 | `Task5` | демо + защита от prompt-injection; **runbook проверки:** [`Task5/README.md`](Task5/README.md) |
-| `Task6` | ежедневное обновление индекса + схема процесса |
+| `Task6` | ежедневное обновление индекса + схема процесса ([`Task6/README.md`](Task6/README.md)); PoC: `knowledge_base/` + cron; **в проде:** источник → S3 + очередь, `update_index` → воркер |
 | `Task7` | золотой набор, логи, аналитика покрытия / качества + sequence |
 | `Project_template.md` | сводные ответы по заданиям 1–7 |
 | `knowledge_base/` | тексты базы знаний |

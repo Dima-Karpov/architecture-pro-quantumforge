@@ -175,14 +175,48 @@ System: сначала нумерованные шаги, потом ответ;
 
 ## Задание 6. Автоматическое ежедневное обновление базы знаний
 
-TODO:
+Кратко: [`Task6/README.md`](Task6/README.md). Скрипт: [`scripts/update_index.py`](scripts/update_index.py). Общий load/chunk: [`rag/indexing.py`](rag/indexing.py).
 
-- инкрементальный `update_index` / state-файл;
-- логирование;
-- расписание (cron / compose / job);
-- схема процесса → `docs/c4/` (`.puml` → SVG через Actions).
+### 6.1 Источник данных
+
+**PoC:** локальная папка [`knowledge_base/`](knowledge_base/) — те же `*.md`, что в Task3 (`README.md` не индексируем).
+
+**Подхват:** fingerprint в [`index/faiss/manifest.json`](index/faiss/) — **sha256** (+ mtime/size для ops). Rebuild при added / deleted / смене sha256 или `CHUNK_*` / embedding model. Один `touch` без смены байтов → skip.
+
+### 6.2 Скрипт обновления индекса
+
+[`scripts/update_index.py`](scripts/update_index.py):
+
+1. Скан `knowledge_base/` → дельта относительно manifest (по sha256).
+2. Нет изменений → лог skip, exit 0, индекс не трогаем.
+3. Есть дельта (или `--force`) → `load_markdown_docs` → `chunk_documents` → `make_embeddings` → `FaissVectorStore.from_documents` → `save` → новый manifest.
+
+Стратегия **rebuild-on-change** (полный индекс): для FAISS IndexFlatL2 и ~49 файлов проще и корректнее, чем точечный delete/merge. Удалённые `.md` выпадают из индекса автоматически.
+
+Первичная сборка: `python scripts/build_index.py` — тот же пайплайн чанков и **тот же** `write_index_manifest` ([`rag/indexing.py`](rag/indexing.py)), чтобы state не расходился с индексом.
+
+### 6.3 Логирование
+
+- Файл: `logs/update_index.log` (append скриптом через `--log`; каталог в `.gitignore`).
+- Поля: время start/end (UTC ISO), `files_added` / `files_changed` / `files_deleted`, `chunks_total`, `index_size_bytes`, ошибки + traceback.
+- Пример строки: `index updated at 2025-07-17, 3 files added, …, 0 errors`.
+- Коммитимый образец: [`Task6/example_log.txt`](Task6/example_log.txt).
+
+### 6.4 Расписание и ошибки
+
+- Cron: ежедневно **06:00** — [`Task6/crontab.example`](Task6/crontab.example).
+- Запуск: `cd` в корень → venv → `python scripts/update_index.py` (лог пишет скрипт; без `>>` в тот же файл).
+- Ошибка: exit 1, traceback в лог; mail от cron при `MAILTO`; auto-retry нет — следующий тик или ручной `--force`.
+
+### 6.5 Архитектура (C4) и прод
+
+Диаграмма потока: [`docs/c4/index_update_process.puml`](docs/c4/index_update_process.puml).
+
+**PoC:** папка + cron + скрипт.  
+**Прод (задел, не внедряем в сдачу):** документы → **S3** (+ ACL), событие в **очередь**, тот же сценарий как **воркер** (скачать → чанки → embeddings → векторный store). `VECTOR_STORE=qdrant|pgvector` остаётся stub.
 
 ---
+
 
 ## Задание 7. Аналитика покрытия и качества базы знаний
 

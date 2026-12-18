@@ -1,0 +1,29 @@
+@startuml index_update_process
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title HelixPharm RAG PoC - C4 Container (index update flow, Task6)
+
+Person(ops, "Ops / cron", "Планировщик: ежедневно 06:00")
+
+System_Boundary(poc, "HelixPharm RAG PoC — обновление индекса") {
+    Container(cron, "cron", "crontab.example", "0 6 * * * → python scripts/update_index.py")
+    Container(upd, "update_index", "Python", "sha256 delta, rebuild-on-change, лог")
+    ContainerDb(kb, "knowledge_base/", "Markdown", "*.md без README — источник чанков")
+    Container(chunk, "chunk + embed", "LangChain + MiniLM", "rag/indexing.py → all-MiniLM-L6-v2")
+    ContainerDb(faiss, "FAISS + manifest", "index/faiss/", "index.faiss, index.pkl, manifest.json")
+    ContainerDb(logs, "logs/", "update_index.log", "start/end, files_*, chunks, errors")
+}
+
+System_Ext(s3, "S3 + очередь (prod)", "Не в PoC: доки → бакет, событие → воркер")
+
+Rel(ops, cron, "Расписание 06:00")
+Rel(cron, upd, "Запуск скрипта")
+Rel(upd, kb, "Скан sha256")
+Rel(upd, chunk, "При дельте: load → chunk → embed")
+Rel(chunk, faiss, "from_documents + save")
+Rel(upd, faiss, "Читает/пишет manifest.json")
+Rel(upd, logs, "Append лог")
+Rel(s3, upd, "В проде: скрипт = воркер по событию")
+
+SHOW_LEGEND()
+@enduml
