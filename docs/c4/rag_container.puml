@@ -1,0 +1,29 @@
+@startuml rag_container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title HelixPharm RAG PoC - C4 Container (runtime, Task4)
+
+Person(user, "Пользователь", "Студент / сотрудник: вопросы по базе HelixPharm")
+
+System_Boundary(poc, "HelixPharm RAG PoC") {
+    Container(bot, "Telegram Bot", "Python, python-telegram-bot", "scripts/bot.py: polling, /start, текст -> ask()")
+    Container(cli, "CLI REPL", "Python", "scripts/cli_rag.py: опционально без Telegram")
+    Container(pipeline, "RAG Pipeline", "Python, LangChain", "rag/pipeline.py: retrieve -> few-shot+CoT prompt -> LLM")
+    ContainerDb(faiss, "FAISS Index", "файлы index/faiss", "эмбеддинги чанков knowledge_base/")
+}
+
+System_Ext(tg_api, "Telegram API", "Доставка сообщений")
+System_Ext(ollama, "Ollama", "Локальный LLM, LLM_PROVIDER=ollama")
+System_Ext(openai_stub, "OpenAI / YandexGPT", "Stub: масштаб/VPC, не в PoC")
+
+Rel(user, tg_api, "Пишет боту")
+Rel(tg_api, bot, "Updates / sendMessage")
+Rel(user, cli, "Ввод в консоль")
+Rel(bot, pipeline, "ask(query)")
+Rel(cli, pipeline, "ask(query)")
+Rel(pipeline, faiss, "similarity_search + MiniLM embed query")
+Rel(pipeline, ollama, "Chat completion HTTP")
+Rel(pipeline, openai_stub, "LLM_PROVIDER stub: openai или yandex")
+
+SHOW_LEGEND()
+@enduml

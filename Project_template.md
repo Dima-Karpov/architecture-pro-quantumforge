@@ -132,19 +132,23 @@ Smoke: Аэромил, «покупают вместе с Аэромил», ча
 
 ### 4.1 Пайплайн RAG
 
-TODO: retrieve → prompt → generate; порог «не знаю»; ссылки на код.
+Цепочка в [`rag/pipeline.py`](rag/pipeline.py): `ask(query)` → `load_vector_store` + `similarity_search_with_score` (`TOP_K`) → при всех L2 > `SCORE_THRESHOLD` сразу «Я не знаю» → иначе prompt ([`rag/prompts.py`](rag/prompts.py)) → LLM ([`rag/llm.py`](rag/llm.py), `LLM_PROVIDER=ollama`).
+
+C4 Container runtime: [`docs/c4/rag_container.puml`](docs/c4/rag_container.puml).
 
 ### 4.2 Few-shot prompting
 
-TODO: примеры, откуда взяты, как подключены.
+В [`rag/prompts.py`](rag/prompts.py) два примера из KB: HelixPharm / HelixReserve (`00_helixpharm_overview`) и отпуск Аэромил (`drug_aeromil`) — как пары Human/AI до вопроса пользователя.
 
 ### 4.3 Chain-of-Thought (CoT)
 
-TODO: формат шагов рассуждения и ответа.
+System: сначала нумерованные шаги, потом ответ; только по контексту; иначе «Я не знаю».
 
 ### 4.4 Интерфейс
 
-TODO: Telegram-бот и/или CLI; как запускать.
+- Telegram: `python scripts/bot.py` (`TELEGRAM_BOT_TOKEN`).
+- CLI: `python scripts/cli_rag.py`.
+- Env: `.env.example` (`LLM_PROVIDER`, Ollama, FAISS). Диалоги: [`Task4/dialogs.md`](Task4/dialogs.md).
 
 ---
 
