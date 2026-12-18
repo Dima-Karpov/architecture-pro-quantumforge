@@ -1,8 +1,10 @@
-# C4 / PlantUML (задания 6–7)
+# C4 / PlantUML
 
-Сюда кладём `.puml`:
+Сюда кладём `.puml`. SVG собирает GitHub Actions (`.github/workflows/plantuml.yml`) при push.
 
-- процесс ежедневного обновления индекса (Task6);
-- sequence RAG-пайплайна (Task7).
-
-SVG собирает GitHub Actions (`.github/workflows/plantuml.yml`) при push в ветку.
+| Файл | Задание | Содержание |
+| --- | --- | --- |
+| [`rag_container.puml`](rag_container.puml) | Task4 | C4 Container: runtime RAG (Telegram/CLI → pipeline → FAISS / Ollama) |
+| [`index_update_process.puml`](index_update_process.puml) | Task6 | C4: cron → update_index → KB → chunks/embeddings → FAISS + logs |
+| [`rag_query_eval_sequence.puml`](rag_query_eval_sequence.puml) (+ `.svg`) | Task7 | Sequence: запрос → retrieve → LLM → query log + evaluate |
+| [`rag_quality_analytics.puml`](rag_quality_analytics.puml) (+ `.svg`) | Task7 | C4 Container: golden set → evaluate → pipeline / FAISS / отчёт |

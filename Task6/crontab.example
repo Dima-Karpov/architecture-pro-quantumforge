@@ -1,0 +1,19 @@
+# HelixPharm RAG PoC — ежедневное обновление FAISS (Task6)
+# Установка: crontab -e → вставить строку ниже (поправить REPO).
+# Расписание: каждый день в 06:00 (локальное время cron-демона).
+#
+# Лог пишет сам scripts/update_index.py (--log → logs/update_index.log).
+# Не делайте >> в тот же файл: иначе каждая строка продублируется
+# (print в stdout + append в --log). stderr cron может уйти в MAILTO.
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# 0 6 * * *  cd /path/to/architecture-pro-quantumforge && . .venv/bin/activate && mkdir -p logs && python scripts/update_index.py
+0 6 * * *  cd /REPLACE/WITH/REPO/ROOT && . .venv/bin/activate && mkdir -p logs && python scripts/update_index.py
+
+# При ошибке:
+# - скрипт пишет traceback в logs/update_index.log и завершается с exit 1;
+# - cron по умолчанию шлёт mail владельцу crontab (если настроен MAILTO);
+# - отдельного auto-retry нет — повтор на следующем тике (завтра 06:00) или вручную:
+#     python scripts/update_index.py --force
