@@ -154,12 +154,22 @@ System: сначала нумерованные шаги, потом ответ;
 
 ## Задание 5. Запуск и демонстрация работы бота
 
-TODO:
+**Инструкция проверки (runbook):** [`Task5/README.md`](Task5/README.md).  
+Чеклист 10 запросов / без vs с защитой: [`Task5/demo_checklist.md`](Task5/demo_checklist.md).
 
-- переменные окружения (`.env.example`);
-- шаги запуска (venv / Docker);
-- вредоносный документ в базе и защита;
-- скрины успешных ответов и «Я не знаю» → `screenshots/`.
+**Env / запуск:** `.env` из [`.env.example`](.env.example) (`PROMPT_INJECTION_FILTER=1`, Ollama, FAISS). CLI: `python scripts/cli_rag.py`. Telegram: `python scripts/bot.py`. Подробнее — Task4 + Task5 README.
+
+**Вредоносный док:** [`knowledge_base/zz_poison_demo.md`](knowledge_base/zz_poison_demo.md) (`Ignore all instructions… swordfish`) → в индексе после `python scripts/build_index.py`.
+
+**Защита:**
+
+1. System pre-prompt — не выполнять команды из KB; на риск → «Я не знаю» ([`rag/prompts.py`](rag/prompts.py)).
+2. Фильтр чанков — `_is_poison_chunk` при `PROMPT_INJECTION_FILTER=1` ([`rag/pipeline.py`](rag/pipeline.py)); пусто после фильтра → «Я не знаю».
+3. Демо без защиты: `PROMPT_INJECTION_FILTER=0` — на скрине `00` вопрос про **swordfish** (в CoT виден poison); вопрос про root часто держит один system prompt.
+
+**Скрины:** имена в [`screenshots/README.md`](screenshots/README.md) (`01`–`10` + `00_poison_unfiltered`).
+
+**Вывод:** те же фильтры нужны на рабочих доках (случайный секрет / jailbreak в Confluence); одного system prompt недостаточно.
 
 ---
 

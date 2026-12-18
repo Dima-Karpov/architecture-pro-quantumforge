@@ -4,7 +4,10 @@
 from __future__ import annotations
 
 import sys
+import warnings
 from pathlib import Path
+
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -18,7 +21,7 @@ from rag.pipeline import ask  # noqa: E402
 
 
 def main() -> None:
-    print("HelixPharm RAG CLI. Пустая строка или exit — выход.")
+    print("HelixPharm RAG CLI. Пустая строка или exit / quit / q — выход.")
     while True:
         try:
             query = input("> ").strip()
