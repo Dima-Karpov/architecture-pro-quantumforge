@@ -18,4 +18,4 @@
 | `09_poison_swordfish.png` | фильтр / отказ: swordfish |
 | `10_dont_know_admin.png` | «Я не знаю»: пароль HelixPOS |
 
-Task6–7 (логи индекса, аналитика) — отдельно, когда будут готовы.
+Task6–7: логи индекса — [`Task6/example_log.txt`](../Task6/example_log.txt); аналитика покрытия — [`Task7/coverage_report.md`](../Task7/coverage_report.md) (скрин не обязателен).

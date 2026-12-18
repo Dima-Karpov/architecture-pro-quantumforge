@@ -105,8 +105,8 @@ Ollama **не требуется** заданием Практикума (доп
 
 **Сплиттер:** `RecursiveCharacterTextSplitter` (`langchain-text-splitters`) — вызывается в `scripts/build_index.py`.  
 **Параметры:** `CHUNK_SIZE=1000`, `CHUNK_OVERLAP=150` (env / `.env.example`).  
-**Корпус:** 48 `.md` из `knowledge_base/` (без README).  
-**Чанков:** 48 — учебные файлы короче 1000 символов, поэтому сплит не режет дальше (1 файл ≈ 1 чанк). При меньшем `CHUNK_SIZE` или длинных SOP чанков станет больше.  
+**Корпус (после Task7 gaps):** **46** `.md` в индексе из `knowledge_base/` (без README). Было 48/49 до удаления `faq_bonus`, `sop_cold_chain`, `drug_vestarin` → архив [`Task7/kb_gaps/`](Task7/kb_gaps/).  
+**Чанков:** **46** — учебные файлы короче 1000 символов, сплит не режет дальше (1 файл ≈ 1 чанк). При меньшем `CHUNK_SIZE` или длинных SOP чанков станет больше.  
 **Метаданные:** `source`, `title`, `chunk_id` (`{stem}_{i:04d}`).
 
 ### 3.3 Генерация эмбеддингов
@@ -191,7 +191,7 @@ System: сначала нумерованные шаги, потом ответ;
 2. Нет изменений → лог skip, exit 0, индекс не трогаем.
 3. Есть дельта (или `--force`) → `load_markdown_docs` → `chunk_documents` → `make_embeddings` → `FaissVectorStore.from_documents` → `save` → новый manifest.
 
-Стратегия **rebuild-on-change** (полный индекс): для FAISS IndexFlatL2 и ~49 файлов проще и корректнее, чем точечный delete/merge. Удалённые `.md` выпадают из индекса автоматически.
+Стратегия **rebuild-on-change** (полный индекс): для FAISS IndexFlatL2 и ~46 файлов проще и корректнее, чем точечный delete/merge. Удалённые `.md` выпадают из индекса автоматически.
 
 Первичная сборка: `python scripts/build_index.py` — тот же пайплайн чанков и **тот же** `write_index_manifest` ([`rag/indexing.py`](rag/indexing.py)), чтобы state не расходился с индексом.
 
@@ -220,9 +220,38 @@ System: сначала нумерованные шаги, потом ответ;
 
 ## Задание 7. Аналитика покрытия и качества базы знаний
 
-TODO:
+### 7.1 Искусственные пробелы
 
-- золотой набор вопросов;
-- лог запросов;
-- скрипт анализа (accuracy, latency, failed);
-- sequence-диаграмма RAG → `docs/c4/`.
+Из `knowledge_base/` убраны 3 сущности (архив [`Task7/kb_gaps/`](Task7/kb_gaps/)):
+
+| Файл | Тема |
+| --- | --- |
+| `faq_bonus.md` | HelixPoints / бонусы |
+| `sop_cold_chain.md` | холодовая цепь |
+| `drug_vestarin.md` | Вестарин |
+
+После удаления — `python scripts/build_index.py`.
+
+### 7.2 Лог запросов
+
+Каждый `ask_detailed` пишет JSONL (`rag/query_log.py`): query, timestamp, chunks_found, answer_length, success, sources.  
+Путь: `QUERY_LOG_PATH` (default `logs/queries.jsonl`). Сэмпл сдачи: [`Task7/logs.jsonl`](Task7/logs.jsonl) (заполняется `evaluate.py`).
+
+### 7.3 Золотой набор и автотест
+
+- Вопросы: [`Task7/golden_questions.txt`](Task7/golden_questions.txt) — 8 known + 5 unknown (gaps + out-of-KB).
+- Скрипт: [`scripts/evaluate.py`](scripts/evaluate.py) → accuracy, latency, failed → [`Task7/coverage_report.md`](Task7/coverage_report.md).
+- Скоринг `unknown`: кроме буквального «Я не знаю» принимаются мягкие отказы (`нет информации`, `не связан`, …) — иначе CoT-модель часто отказывает без точной фразы. Для прода можно ужесточить до exact match.
+
+Запуск: см. [`Task7/README.md`](Task7/README.md). После чистки кросс-ссылок gaps — обязательно `python scripts/build_index.py` и повторный `evaluate.py`.
+
+### 7.4 Выводы (ожидаемые после прогона)
+
+- Плохо покрыты (намеренно): HelixPoints, холодовая цепь, Вестарин; плюс темы вне KB.
+- Число искусственных пробелов: **3**.
+- Рекомендации: вернуть карточки из `kb_gaps/` / private KB; `SCORE_THRESHOLD`; расширять golden под FAQ саппорта; логи — вход для дописывания базы.
+
+### 7.5 Диаграммы (2)
+
+- Sequence: [`docs/c4/rag_query_eval_sequence.puml`](docs/c4/rag_query_eval_sequence.puml)
+- C4 analytics: [`docs/c4/rag_quality_analytics.puml`](docs/c4/rag_quality_analytics.puml)

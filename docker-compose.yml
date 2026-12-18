@@ -1,0 +1,18 @@
+services:
+  bot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      # Ollama на хосте, не в compose
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      FAISS_INDEX_PATH: index/faiss
+      QUERY_LOG_PATH: logs/queries.jsonl
+      LLM_PROVIDER: ollama
+      VECTOR_STORE: faiss
+    volumes:
+      - ./index/faiss:/app/index/faiss
+      - ./logs:/app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

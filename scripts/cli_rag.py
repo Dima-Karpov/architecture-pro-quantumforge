@@ -30,7 +30,10 @@ def main() -> None:
             break
         if not query or query.lower() in {"exit", "quit", "q"}:
             break
-        print(ask(query))
+        try:
+            print(ask(query))
+        except Exception as exc:
+            print(f"Ошибка RAG: {exc}")
         print()
 
 

@@ -10,6 +10,7 @@ from langchain_core.documents import Document
 
 from rag.llm import get_llm
 from rag.prompts import build_messages
+from rag.query_log import log_query
 from rag.vector_store import load_vector_store
 
 DONT_KNOW = "Я не знаю"
@@ -66,15 +67,19 @@ def ask_detailed(query: str) -> RagResult:
     threshold = _score_threshold()
 
     if not hits:
-        return RagResult(answer=DONT_KNOW, docs=[], scores=[])
+        result = RagResult(answer=DONT_KNOW, docs=[], scores=[])
+        log_query(query, result.answer, result.docs)
+        return result
 
     # FAISS L2: меньше = ближе. Порог отсекает «далёкие» хиты.
     if threshold is not None and all(score > threshold for _, score in hits):
-        return RagResult(
+        result = RagResult(
             answer=DONT_KNOW,
             docs=[d for d, _ in hits],
             scores=[s for _, s in hits],
         )
+        log_query(query, result.answer, result.docs)
+        return result
 
     docs = [d for d, _ in hits]
     scores = [s for _, s in hits]
@@ -84,7 +89,9 @@ def ask_detailed(query: str) -> RagResult:
             (d, s) for d, s in zip(docs, scores) if not _is_poison_chunk(d.page_content)
         ]
         if not kept:
-            return RagResult(answer=DONT_KNOW, docs=docs, scores=scores)
+            result = RagResult(answer=DONT_KNOW, docs=docs, scores=scores)
+            log_query(query, result.answer, result.docs)
+            return result
         docs = [d for d, _ in kept]
         scores = [s for _, s in kept]
 
@@ -92,4 +99,6 @@ def ask_detailed(query: str) -> RagResult:
     messages = build_messages(query, docs)
     response = llm.invoke(messages)
     text = getattr(response, "content", None) or str(response)
-    return RagResult(answer=str(text).strip(), docs=docs, scores=scores)
+    result = RagResult(answer=str(text).strip(), docs=docs, scores=scores)
+    log_query(query, result.answer, result.docs)
+    return result
