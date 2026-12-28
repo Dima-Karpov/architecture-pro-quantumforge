@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 import os
+import threading
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Any
 
 from langchain_core.documents import Document
@@ -16,9 +19,14 @@ except ImportError:  # pragma: no cover
 
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_FAISS_PATH = "index/faiss"
+_FAISS_FILES = ("index.faiss", "index.pkl", "manifest.json")
+
+log = logging.getLogger(__name__)
 
 _embeddings: HuggingFaceEmbeddings | None = None
-_faiss_cache: dict[str, FaissVectorStore] = {}
+# path -> (store, fingerprint). Fingerprint = mtime_ns+size файлов на диске.
+_faiss_cache: dict[str, tuple[FaissVectorStore, tuple]] = {}
+_faiss_lock = threading.Lock()
 
 
 def make_embeddings(model_name: str | None = None) -> HuggingFaceEmbeddings:
@@ -95,6 +103,33 @@ def _as_text(query: str) -> str:
     return query.strip()
 
 
+def _faiss_fingerprint(index_path: str) -> tuple:
+    """Дешёвый снимок файлов индекса: смена после update_index.py видна по mtime/size."""
+    root = Path(index_path)
+    parts: list[tuple[str, int | None, int | None]] = []
+    for name in _FAISS_FILES:
+        try:
+            st = (root / name).stat()
+            parts.append((name, st.st_mtime_ns, st.st_size))
+        except OSError:
+            parts.append((name, None, None))
+    return tuple(parts)
+
+
+def _load_faiss_stable(index_path: str) -> tuple[FaissVectorStore, tuple]:
+    """Читаем индекс; если файлы менялись во время load — пробуем ещё раз."""
+    loaded: FaissVectorStore | None = None
+    fp: tuple = ()
+    for _ in range(3):
+        fp_before = _faiss_fingerprint(index_path)
+        loaded = FaissVectorStore.load(index_path)
+        fp = _faiss_fingerprint(index_path)
+        if fp_before == fp:
+            return loaded, fp
+    assert loaded is not None
+    return loaded, fp
+
+
 def load_vector_store(
     path: str | None = None,
     kind: str | None = None,
@@ -105,12 +140,23 @@ def load_vector_store(
     index_path = path or os.getenv("FAISS_INDEX_PATH", DEFAULT_FAISS_PATH)
 
     if store_kind == "faiss":
-        cached = _faiss_cache.get(index_path)
-        if cached is not None:
-            return cached
-        loaded = FaissVectorStore.load(index_path)
-        _faiss_cache[index_path] = loaded
-        return loaded
+        with _faiss_lock:
+            fp = _faiss_fingerprint(index_path)
+            cached = _faiss_cache.get(index_path)
+            if cached is not None and cached[1] == fp:
+                return cached[0]
+            try:
+                loaded, fp = _load_faiss_stable(index_path)
+            except Exception:
+                if cached is not None:
+                    # rebuild ещё пишет файлы — отвечаем старым индексом, следующий запрос повторит
+                    log.exception("FAISS reload failed, keep previous path=%s", index_path)
+                    return cached[0]
+                raise
+            if cached is not None:
+                log.info("FAISS index reloaded path=%s", index_path)
+            _faiss_cache[index_path] = (loaded, fp)
+            return loaded
 
     if store_kind in ("qdrant", "pgvector"):
         # Архитектурный задел: прод-стек не внедряем в сдачу.
@@ -123,4 +169,5 @@ def load_vector_store(
 
 def clear_vector_store_cache() -> None:
     """Сброс кэша после rebuild индекса в том же процессе."""
-    _faiss_cache.clear()
+    with _faiss_lock:
+        _faiss_cache.clear()

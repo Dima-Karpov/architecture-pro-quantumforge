@@ -11,6 +11,7 @@ System_Boundary(poc, "HelixPharm RAG PoC — обновление индекса
     ContainerDb(kb, "knowledge_base/", "Markdown", "*.md без README — источник чанков")
     Container(chunk, "chunk + embed", "LangChain + MiniLM", "rag/indexing.py → all-MiniLM-L6-v2")
     ContainerDb(faiss, "FAISS + manifest", "index/faiss/", "index.faiss, index.pkl, manifest.json")
+    Container(bot, "Telegram Bot / CLI", "Python", "load_vector_store: mtime/size → reload без рестарта")
     ContainerDb(logs, "logs/", "update_index.log", "start/end, files_*, chunks, errors")
 }
 
@@ -22,6 +23,7 @@ Rel(upd, kb, "Скан sha256")
 Rel(upd, chunk, "При дельте: load → chunk → embed")
 Rel(chunk, faiss, "from_documents + save")
 Rel(upd, faiss, "Читает/пишет manifest.json")
+Rel(bot, faiss, "На запросе: fingerprint; при смене — reload")
 Rel(upd, logs, "Append лог")
 Rel(s3, upd, "В проде: скрипт = воркер по событию")
 

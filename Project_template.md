@@ -195,6 +195,8 @@ System: сначала нумерованные шаги, потом ответ;
 
 Первичная сборка: `python scripts/build_index.py` — тот же пайплайн чанков и **тот же** `write_index_manifest` ([`rag/indexing.py`](rag/indexing.py)), чтобы state не расходился с индексом.
 
+**Подхват работающим ботом:** индекс после rebuild лежит на диске, а процесс Telegram/CLI держит FAISS в памяти. На каждом `ask()` → `load_vector_store` ([`rag/vector_store.py`](rag/vector_store.py)) сверка mtime/size `index.faiss` + `index.pkl` + `manifest.json`; при смене — reload без рестарта. Если reload попал на незавершённую запись, остаётся предыдущий кэш до следующего запроса. Docker: volume `./index/faiss` тот же путь, что пишет cron на хосте.
+
 ### 6.3 Логирование
 
 - Файл: `logs/update_index.log` (append скриптом через `--log`; каталог в `.gitignore`).
