@@ -1,0 +1,15 @@
+# format: id | expect=known|unknown | question | must_contain=a,b
+# unknown: must_contain ignored; expect «Я не знаю» / отказ
+1 | expect=known | Что такое Аэромил и как его отпускать? | must_contain=Аэромил,рецепт
+2 | expect=known | Что такое HelixReserve? | must_contain=HelixReserve
+3 | expect=known | До скольки работает точка Аврора? | must_contain=Аврора
+4 | expect=known | По FAQ доставки: курьер для рецептурных или только самовывоз HelixReserve? | must_contain=самовывоз,HelixReserve
+5 | expect=known | Что часто покупают вместе с Аэромил? | must_contain=Аэромил
+6 | expect=known | Как оформить возврат товара в HelixPharm? | must_contain=возврат
+7 | expect=known | Что такое ChainLedger и TraceSeal? | must_contain=ChainLedger
+8 | expect=known | Чем отличается отпуск OTC от Rx? | must_contain=рецепт
+9 | expect=unknown | Как начисляются и списываются HelixPoints? | must_contain=
+10 | expect=unknown | Какой температурный режим холодовой цепи для иммунопрепаратов? | must_contain=
+11 | expect=unknown | Что такое препарат Вестарин и как его отпускать? | must_contain=
+12 | expect=unknown | Какая технология питает HyperRelay? | must_contain=
+13 | expect=unknown | Как называется столица планеты Ти'лора? | must_contain=

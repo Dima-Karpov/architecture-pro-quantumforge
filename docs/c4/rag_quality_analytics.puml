@@ -1,0 +1,31 @@
+@startuml rag_quality_analytics
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title HelixPharm RAG PoC - C4 Container (quality analytics, Task7)
+
+Person(ops, "Ops / студент", "Прогон golden set, разбор покрытия KB")
+
+System_Boundary(poc, "HelixPharm RAG — аналитика качества") {
+    Container(golden, "Golden set", "Task7/golden_questions.txt", "12–14 вопросов: known + artificial gaps")
+    Container(eval, "evaluate.py", "Python", "scripts/evaluate.py: ask_detailed → scoring → report")
+    Container(pipeline, "RAG Pipeline", "Python", "rag/pipeline.py + query_log")
+    ContainerDb(faiss, "FAISS Index", "index/faiss", "после удаления kb_gaps — rebuild")
+    ContainerDb(qlog, "Query log", "JSONL", "logs/queries.jsonl + Task7/logs.jsonl")
+    Container(report, "Coverage report", "Markdown", "Task7/coverage_report.md: gaps, accuracy, recommendations")
+}
+
+System_Ext(ollama, "Ollama", "Локальный LLM на хосте")
+System_Ext(kb_gaps, "kb_gaps archive", "faq_bonus, sop_cold_chain, drug_vestarin")
+
+Rel(ops, eval, "python scripts/evaluate.py")
+Rel(eval, golden, "Читает вопросы")
+Rel(eval, pipeline, "ask_detailed для каждого")
+Rel(pipeline, faiss, "retrieve")
+Rel(pipeline, ollama, "generate")
+Rel(pipeline, qlog, "append query record")
+Rel(eval, qlog, "пишет eval_results / sample logs")
+Rel(eval, report, "метрики + рекомендации")
+Rel(kb_gaps, faiss, "темы отсутствуют в индексе до restore")
+
+SHOW_LEGEND()
+@enduml

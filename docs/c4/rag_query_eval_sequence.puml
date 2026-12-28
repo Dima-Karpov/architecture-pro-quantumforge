@@ -1,0 +1,56 @@
+@startuml rag_query_eval_sequence
+title HelixPharm RAG — sequence: запрос + оценка (Task7)
+
+actor User
+participant "Bot / CLI" as Entry
+participant "Pipeline\nrag/pipeline.py" as Pipe
+participant "FAISS\nindex/faiss" as Faiss
+participant "Ollama\nLLM_PROVIDER" as Llm
+participant "QueryLog\nlogs/queries.jsonl" as Log
+participant "evaluate.py" as Eval
+participant "Golden set\nTask7/" as Golden
+
+== Runtime запрос ==
+User -> Entry: текст вопроса
+Entry -> Pipe: ask_detailed(query)
+Pipe -> Faiss: similarity_search_with_score
+
+alt пустой индекс / нет хитов
+  Faiss --> Pipe: []
+  Pipe --> Entry: «Я не знаю»
+else все L2 > SCORE_THRESHOLD
+  Faiss --> Pipe: далёкие чанки
+  Pipe --> Entry: «Я не знаю»
+else poison-фильтр отбросил все чанки
+  Pipe --> Entry: «Я не знаю»
+else нормальный retrieve
+  Faiss --> Pipe: top-k чанки
+  Pipe -> Llm: Chat completion + few-shot/CoT
+  alt LLM down / timeout
+    Llm --> Pipe: error
+    Entry --> User: ошибка генерации
+  else ok
+    Llm --> Pipe: answer
+    Pipe --> Entry: answer
+  end
+end
+
+Pipe -> Log: append JSONL\n(query, chunks, sources, length, success)
+Entry --> User: ответ
+
+== Автооценка покрытия ==
+Eval -> Golden: читать golden_questions
+loop каждый вопрос
+  Eval -> Pipe: ask_detailed(q)
+  Pipe -> Log: append JSONL
+  Eval -> Eval: correct = known/unknown scoring
+end
+Eval -> Eval: Task7/eval_results.jsonl\n+ coverage_report.md
+
+note right of Faiss
+  Сбои: пустой индекс,
+  невалидный/poison чанк,
+  нерелевантные источники
+end note
+
+@enduml

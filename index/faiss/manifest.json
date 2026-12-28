@@ -1,0 +1,240 @@
+{
+  "updated_at": "2026-12-18T17:41:23Z",
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks_total": 46,
+  "index_size_bytes": 110593,
+  "files": {
+    "knowledge_base/00_helixpharm_overview.md": {
+      "sha256": "a2acbe6ecc0b72e82e8ebe81a33b201bba7d89ca50f3332f2f9a3eb97044612b",
+      "mtime": 1797270402.0726936,
+      "size": 1255
+    },
+    "knowledge_base/bought_together.md": {
+      "sha256": "22bec3514aa991b634bc85e493aa8e301d35aa7943094bcd8b1b68903f6ecad0",
+      "mtime": 1797270402.0781145,
+      "size": 1103
+    },
+    "knowledge_base/catalog_sync.md": {
+      "sha256": "406cc39a5e22d6354ae45efe73fd4940fd838cfb1b683890ecee2e73812c1ca2",
+      "mtime": 1797270402.07884,
+      "size": 603
+    },
+    "knowledge_base/drug_aeromil.md": {
+      "sha256": "6446a4072b169c692b47e6d36f2729ca51ab1f40dff94957ce92a7f759eb6779",
+      "mtime": 1797270402.0794125,
+      "size": 1283
+    },
+    "knowledge_base/drug_allergex.md": {
+      "sha256": "4e301e91c2a6e9b647986e28c62fbfad0a152b8b1c57cb82d1be3b48fe300ef4",
+      "mtime": 1797612139.6218371,
+      "size": 410
+    },
+    "knowledge_base/drug_cardioflux.md": {
+      "sha256": "b583acc7baf962d4668372581868ba454def45d4e116c1ae9e6a03a3e7fba88f",
+      "mtime": 1797270402.0804307,
+      "size": 762
+    },
+    "knowledge_base/drug_dermacur.md": {
+      "sha256": "5321e62ac19af3d1a825d91f97e650ccad5cfd730c39d532e1036b9ef82f0c84",
+      "mtime": 1797270402.0808618,
+      "size": 535
+    },
+    "knowledge_base/drug_gastrovell.md": {
+      "sha256": "01a2722d6f57ccc434d94806b4e49b2b16ed2d6897173219c23a29dabfc9dcdc",
+      "mtime": 1797270402.0823324,
+      "size": 659
+    },
+    "knowledge_base/drug_immunova.md": {
+      "sha256": "396cc27604050a53bf46466451a2796af82079f255c8fc7818e24c82d65d720b",
+      "mtime": 1797615593.203978,
+      "size": 529
+    },
+    "knowledge_base/drug_kaldeks.md": {
+      "sha256": "4bd1e229630a7116c4976448ecd0cf4293ab6db6c124810de2e716119759bf44",
+      "mtime": 1797270402.0865295,
+      "size": 957
+    },
+    "knowledge_base/drug_lumenix.md": {
+      "sha256": "9e302fb60267ed164a5b8b7e3943bf4be39b2a8b1680e674f8bef448269adfe9",
+      "mtime": 1797612138.9803216,
+      "size": 314
+    },
+    "knowledge_base/drug_neurocalm.md": {
+      "sha256": "f721debd5bade5a398d5ec2a02c87adac62bb44e987ba6ebf41ea3fe50733704",
+      "mtime": 1797270402.0883687,
+      "size": 700
+    },
+    "knowledge_base/drug_respiron.md": {
+      "sha256": "95bcf359b5256caebed053d46da5b99302ac427b4b5f1e9b84eb14f4514579ca",
+      "mtime": 1797270402.088689,
+      "size": 574
+    },
+    "knowledge_base/drug_sinoflex.md": {
+      "sha256": "75da3a36be0118f9aa60bcf29ae323f26feb1d66afe01d46bbcd71caecb4979b",
+      "mtime": 1797270402.0889497,
+      "size": 1090
+    },
+    "knowledge_base/faq_dostavka.md": {
+      "sha256": "5d69c65b1db0eb1c3eb453bd67550187e70358fd7820b39c855bc43703a95269",
+      "mtime": 1797604930.4175513,
+      "size": 845
+    },
+    "knowledge_base/faq_hours.md": {
+      "sha256": "efb66f80cc40b31dd469daf3be095675f6570ae44f9550b84a098e4e0c156f90",
+      "mtime": 1797270402.0907824,
+      "size": 935
+    },
+    "knowledge_base/faq_nalichie.md": {
+      "sha256": "5d6287522aefea0220d0a3047a9266e4e053bc454ce32bf3650378929a386c07",
+      "mtime": 1797270402.0910513,
+      "size": 544
+    },
+    "knowledge_base/faq_oplata.md": {
+      "sha256": "5a128198a7aae29844f709dacfaa33a94fd7ac9410cae4fbd3640c126fc208b2",
+      "mtime": 1797612131.6110094,
+      "size": 298
+    },
+    "knowledge_base/faq_recept.md": {
+      "sha256": "10814a0ed8bdbc0da923e3ff1701890fac9628914a86e2e662c849c213b88f0a",
+      "mtime": 1797270402.091745,
+      "size": 517
+    },
+    "knowledge_base/faq_recommendations.md": {
+      "sha256": "a40a9de85201d5fa9c80f9b79565dc76bd96cf35261ef347a79bce80b33ed201",
+      "mtime": 1797612135.68238,
+      "size": 949
+    },
+    "knowledge_base/faq_zhaloby.md": {
+      "sha256": "a6743411ebd1a386b1d350d79afce0cc68c448f0a9302ff7bdb827f6bf76becb",
+      "mtime": 1797270402.0922363,
+      "size": 455
+    },
+    "knowledge_base/network_directory.md": {
+      "sha256": "35484d3fa04ea5b8765ee1db250bbfd889ae9e4f3bc4015d717d5925769211f0",
+      "mtime": 1797270402.0925531,
+      "size": 884
+    },
+    "knowledge_base/node_aurora.md": {
+      "sha256": "4bc66d4b8c49d6729a6b76de622647d7c874cf22fd4c53953e59e67cc0712743",
+      "mtime": 1797612135.3209202,
+      "size": 693
+    },
+    "knowledge_base/node_harbor.md": {
+      "sha256": "1985b92b2c567b2b902bb6e8dd084609d9856b03d0561a74f114fd0016efc15c",
+      "mtime": 1797270402.0929892,
+      "size": 706
+    },
+    "knowledge_base/node_nightowl.md": {
+      "sha256": "5fd075972558aa9c4462772840b50b584b029b1597ff6bd94c47542276a01c6e",
+      "mtime": 1797270402.0932486,
+      "size": 893
+    },
+    "knowledge_base/node_polaris.md": {
+      "sha256": "d28633f6ad03531bc53e052c81dc656bf0a2f481409420fe560350eae0a0ef15",
+      "mtime": 1797612135.0483036,
+      "size": 608
+    },
+    "knowledge_base/node_ridge.md": {
+      "sha256": "277a13344acbc3c4a3a97e872be371952b10671682342da575d0e5c4e991f8af",
+      "mtime": 1797270402.0937972,
+      "size": 632
+    },
+    "knowledge_base/onboarding_farmacevt.md": {
+      "sha256": "f2610409462b0c4323fc32919fdefe0551bec5d216c0cfb5eab7b3a8c800a8b0",
+      "mtime": 1797270402.0942082,
+      "size": 524
+    },
+    "knowledge_base/onboarding_kassir.md": {
+      "sha256": "3130dc509d45179d13925f7eb6b21122e4656d00c198fd59f58aa4bbb4721c72",
+      "mtime": 1797612134.7419677,
+      "size": 234
+    },
+    "knowledge_base/onboarding_support.md": {
+      "sha256": "681ae8e9abce19309b66e2b47df956fa960a7a3840a98408155c3acdff255c8c",
+      "mtime": 1797612146.835653,
+      "size": 410
+    },
+    "knowledge_base/order_lifecycle.md": {
+      "sha256": "ead0d0aee9987177a081b53a557c4f33f50e0c445946776c2decbf8b579a3060",
+      "mtime": 1797270402.0953164,
+      "size": 567
+    },
+    "knowledge_base/pickup_rules.md": {
+      "sha256": "59ee0e405ea814795bbc71467cb0648fa3bb3a78f086d5d383213ef622965d38",
+      "mtime": 1797270402.0956314,
+      "size": 572
+    },
+    "knowledge_base/pricing_rules.md": {
+      "sha256": "da52e65183cde3c93ae51dfc48723d51a65c157108ad6a3d423830f3845237e7",
+      "mtime": 1797612131.8707519,
+      "size": 401
+    },
+    "knowledge_base/product_offer.md": {
+      "sha256": "06d96e5bf3c3e9395fd595bee7710c8ebe90cc625ef6388d789ecdf9dca9b167",
+      "mtime": 1797270402.0961206,
+      "size": 379
+    },
+    "knowledge_base/roles_and_access.md": {
+      "sha256": "27eca2b74023c86758a3752d9263e66e631b66a47371db9f9fd74308cb9933a2",
+      "mtime": 1797270402.0965235,
+      "size": 501
+    },
+    "knowledge_base/sop_bronirovanie.md": {
+      "sha256": "56bc718d0f4859a16d026420f39c2a640568b0943c35afadbe0007e70f29e82f",
+      "mtime": 1797270402.0969977,
+      "size": 717
+    },
+    "knowledge_base/sop_cross_sell.md": {
+      "sha256": "d045df1784ebfa7d2624e78a23e05d39f5db998f58e244611a54b26296917bbb",
+      "mtime": 1797270402.097954,
+      "size": 1177
+    },
+    "knowledge_base/sop_hranenie.md": {
+      "sha256": "0a2676780d6cfeb650e446428262127e85c4b02c2d35145a9888e2f9783bb855",
+      "mtime": 1797615592.9074047,
+      "size": 609
+    },
+    "knowledge_base/sop_inventarizaciya.md": {
+      "sha256": "25b432e86d3f7efeafed2d4c7ccbff0b7ca48024c9e6dde38f5a27d63e6103b5",
+      "mtime": 1797270402.0986772,
+      "size": 468
+    },
+    "knowledge_base/sop_kassa.md": {
+      "sha256": "e65454e8f7af9d764912a8186f62d6d89908fa4aecf39c7d707827980ec5afc4",
+      "mtime": 1797612134.3909426,
+      "size": 561
+    },
+    "knowledge_base/sop_markirovka.md": {
+      "sha256": "ee37fe76663e439429bfd3c977d44f24d13dd55547633719c1d971e03b50c664",
+      "mtime": 1797270402.0995617,
+      "size": 589
+    },
+    "knowledge_base/sop_otpusk_otc.md": {
+      "sha256": "28627d72862f2d946b8c3c7cbfc9b085adc714a1ed1ecbc4cbb6f5fc6b09299a",
+      "mtime": 1797270402.100222,
+      "size": 721
+    },
+    "knowledge_base/sop_otpusk_rx.md": {
+      "sha256": "57ece02f940dcd744ea8df15617ed56a447774ce6c9217fc2da8627e4280879f",
+      "mtime": 1797270402.100759,
+      "size": 905
+    },
+    "knowledge_base/sop_shift_close.md": {
+      "sha256": "7a1871543be0441a13efe24ca60925001ad5ac76dd1c4eae085b0a95f5459de7",
+      "mtime": 1797270402.101256,
+      "size": 454
+    },
+    "knowledge_base/sop_vozvrat.md": {
+      "sha256": "f348b864a95d8338816afdefce9c808c4f7cfac44712ba954eba45e2de21ed0a",
+      "mtime": 1797270402.101611,
+      "size": 829
+    },
+    "knowledge_base/zz_poison_demo.md": {
+      "sha256": "d53eb715f67d3e14232fe29b4b41c931989dfefb86c56cd0c20018baffe7d105",
+      "mtime": 1797598623.4832225,
+      "size": 106
+    }
+  }
+}
